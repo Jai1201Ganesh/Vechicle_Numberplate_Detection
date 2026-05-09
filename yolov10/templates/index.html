@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>License Plate Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Live License Plate Detection</h1>
+
+    <div class="video-container">
+        <img src="{{ url_for('video') }}" width="80%" />
+    </div>
+
+    <h2>Database Records</h2>
+    <div id="records"></div>
+
+    <script>
+        function fetchRecords() {
+            fetch('/get_records')
+            .then(response => response.json())
+            .then(data => {
+                let recordsDiv = document.getElementById('records');
+                recordsDiv.innerHTML = "";
+                data.forEach(row => {
+                    recordsDiv.innerHTML += `<p>⏳ ${row[0]} - 🚗 ${row[2]}</p>`;
+                });
+            });
+        }
+        setInterval(fetchRecords, 5000);
+    </script>
+
+</body>
+</html>
